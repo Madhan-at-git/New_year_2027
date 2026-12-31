@@ -12,7 +12,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow: hidden;
+    overflow-x: hidden;
     background:
         radial-gradient(ellipse at 50% 0%, #253d71 0%, transparent 60%),
         linear-gradient(145deg, #080d20, #111a35);
@@ -50,12 +50,69 @@ h1 {
     line-height: 1.6;
 }
 
+/* NAME FORM */
+
+#nameForm {
+    max-width: 380px;
+    margin: 40px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#nameForm label {
+    color: #ffd477;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+#visitorName {
+    width: 100%;
+    padding: 17px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 212, 119, 0.4);
+    background: rgba(255,255,255,0.08);
+    color: white;
+    font-family: inherit;
+    font-size: 17px;
+    text-align: center;
+    outline: none;
+}
+
+#visitorName::placeholder {
+    color: #8997b4;
+}
+
+#visitorName:focus {
+    border-color: #ffd477;
+}
+
+button {
+    padding: 17px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ffd477, #d99c37);
+    color: #172039;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+}
+
+/* COUNTDOWN */
+
 .countdown {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
     gap: 18px;
-    margin-top: 55px;
+    margin-top: 45px;
 }
 
 .time-box {
@@ -65,7 +122,6 @@ h1 {
     background: rgba(255, 255, 255, 0.07);
     border-radius: 18px;
     backdrop-filter: blur(12px);
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
 }
 
 .time-box span {
@@ -85,17 +141,12 @@ h1 {
 }
 
 .footer-text {
-    margin-top: 45px;
+    margin-top: 35px;
     color: #8090b2;
     font-size: 14px;
 }
 
-#clock {
-    margin-top: 40px;
-    color: #8493b4;
-    font-size: 12px;
-    letter-spacing: 1px;
-}
+/* CELEBRATION */
 
 #celebration h1 {
     color: #ffd477;
@@ -104,9 +155,10 @@ h1 {
 }
 
 #celebration h2 {
-    font-size: clamp(45px, 9vw, 90px);
+    font-size: clamp(42px, 9vw, 85px);
     margin-top: 12px;
-    letter-spacing: 4px;
+    letter-spacing: 3px;
+    overflow-wrap: anywhere;
 }
 
 .celebration-icon {
@@ -118,19 +170,74 @@ h1 {
     color: #d0d9ed;
     font-size: 17px;
     line-height: 1.9;
-    margin-top: 35px;
+    margin-top: 25px;
+}
+
+/* MOTIVATIONAL QUOTE */
+
+.quote-box {
+    max-width: 550px;
+    margin: 30px auto 0;
+    padding: 22px;
+    border: 1px solid rgba(255, 212, 119, 0.25);
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.quote-box span {
+    color: #ffd477;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.quote-box p {
+    font-size: 19px;
+    font-style: italic;
+    color: #e4e9f5;
+    line-height: 1.6;
+    margin-top: 15px;
 }
 
 .wish {
     color: #ffd477;
-    margin-top: 30px;
+    margin-top: 25px;
     font-size: 20px;
 }
 
-#celebration[hidden],
-#countdownSection[hidden] {
-    display: none;
+/* LIVE CLOCK */
+
+.clock-container {
+    margin-top: 45px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255,255,255,0.12);
 }
+
+#clock {
+    font-size: clamp(30px, 6vw, 48px);
+    color: #ffd477;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 3px;
+}
+
+#date {
+    color: #b6c3dd;
+    margin-top: 7px;
+    font-size: 13px;
+}
+
+.clock-label {
+    color: #7889aa;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 10px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* FIREWORKS */
 
 canvas {
     position: fixed;
@@ -142,9 +249,9 @@ canvas {
 }
 
 @media (max-width: 600px) {
+
     .countdown {
         gap: 10px;
-        margin-top: 35px;
     }
 
     .time-box {
@@ -158,5 +265,9 @@ canvas {
 
     .tag {
         letter-spacing: 3px;
+    }
+
+    .container {
+        padding: 25px 15px;
     }
 }

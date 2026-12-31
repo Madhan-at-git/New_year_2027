@@ -1,49 +1,100 @@
 
-// ==================================
-// NEW YEAR COUNTDOWN - MADHAN 2027
-// ==================================
+ // ======================================
+ // NEW YEAR 2027 - PERSONALISED EDITION
+ // ======================================
 
-// Midnight in India Standard Time
 const targetDate = new Date(
     "2027-01-01T00:00:00+05:30"
 ).getTime();
 
+//const targetDate = Date.now() + 10000;
 
+const nameForm = document.getElementById("nameForm");
+const nameSection = document.getElementById("nameSection");
 const countdownSection = document.getElementById("countdownSection");
 const celebration = document.getElementById("celebration");
 
+let visitor = "";
 let celebrationStarted = false;
 
-// Countdown function
+// Motivational quotes
+const quotes = [
+    "Great things never come from comfort zones.",
+    "Your only limit is your mind. Dream big and make it happen.",
+    "Small steps every day lead to extraordinary results.",
+    "Believe in yourself. You are capable of amazing things.",
+    "Don't wait for opportunity. Create it.",
+    "The future depends on what you do today.",
+    "Every new beginning comes from another beginning's end.",
+    "Make your dreams bigger than your fears.",
+    "Success is the sum of small efforts repeated every day.",
+    "One year. Twelve months. Countless opportunities. Make them yours!"
+];
+
+// Name submission
+nameForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    visitor = document.getElementById("visitorName")
+        .value.trim();
+
+    if (!visitor) {
+        return;
+    }
+
+    nameSection.hidden = true;
+
+    // Check if New Year has already arrived
+    updateCountdown();
+
+});
+
+// Countdown
 function updateCountdown() {
+
+    if (!visitor) {
+        return;
+    }
 
     const now = Date.now();
     const difference = targetDate - now;
 
-    // New Year has arrived!
+    // Midnight reached
     if (difference <= 0) {
 
         countdownSection.hidden = true;
         celebration.hidden = false;
 
-        document.getElementById("clock").textContent =
-            "WELCOME TO 2027 • INDIA STANDARD TIME";
-
         if (!celebrationStarted) {
+
             celebrationStarted = true;
+
+            document.getElementById("greetingName")
+                .textContent = visitor + "";
+
+            // Select a random motivational quote
+            const randomIndex = Math.floor(
+                Math.random() * quotes.length
+            );
+
+            document.getElementById("quote")
+                .textContent = '"' + quotes[randomIndex] + '"';
+
             startFireworks();
         }
 
         return;
     }
 
-    // Convert milliseconds
+    // Show countdown
+    countdownSection.hidden = false;
+
     const days = Math.floor(difference / 86400000);
     const hours = Math.floor((difference / 3600000) % 24);
     const minutes = Math.floor((difference / 60000) % 60);
     const seconds = Math.floor((difference / 1000) % 60);
 
-    // Display countdown
     document.getElementById("days").textContent =
         String(days).padStart(2, "0");
 
@@ -55,14 +106,41 @@ function updateCountdown() {
 
     document.getElementById("seconds").textContent =
         String(seconds).padStart(2, "0");
-
-    document.getElementById("clock").textContent =
-        "INDIA STANDARD TIME • COUNTING DOWN LIVE";
 }
 
-// ==================================
+
+// ======================================
+// LIVE CLOCK - ALWAYS RUNNING
+// ======================================
+
+function updateClock() {
+
+    const now = new Date();
+
+    const time = new Intl.DateTimeFormat("en-IN", {
+        timeZone: "Asia/Kolkata",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hourCycle: "h23"
+    }).format(now);
+
+    const date = new Intl.DateTimeFormat("en-IN", {
+        timeZone: "Asia/Kolkata",
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    }).format(now);
+
+    document.getElementById("clock").textContent = time;
+    document.getElementById("date").textContent = date;
+}
+
+
+// ======================================
 // FIREWORKS ANIMATION
-// ==================================
+// ======================================
 
 const canvas = document.getElementById("fireworks");
 const ctx = canvas.getContext("2d");
@@ -70,7 +148,10 @@ const ctx = canvas.getContext("2d");
 let particles = [];
 
 function resizeCanvas() {
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+
+    const ratio = Math.min(
+        window.devicePixelRatio || 1, 2
+    );
 
     canvas.width = window.innerWidth * ratio;
     canvas.height = window.innerHeight * ratio;
@@ -83,6 +164,7 @@ function resizeCanvas() {
 
 window.addEventListener("resize", resizeCanvas);
 resizeCanvas();
+
 
 function createFirework() {
 
@@ -117,9 +199,14 @@ function createFirework() {
     }
 }
 
+
 function animateFireworks() {
 
-    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    ctx.clearRect(
+        0, 0,
+        window.innerWidth,
+        window.innerHeight
+    );
 
     particles.forEach((particle, index) => {
 
@@ -131,11 +218,22 @@ function animateFireworks() {
 
         particle.life--;
 
-        ctx.globalAlpha = Math.max(0, particle.life / 85);
+        ctx.globalAlpha = Math.max(
+            0, particle.life / 85
+        );
+
         ctx.fillStyle = particle.color;
 
         ctx.beginPath();
-        ctx.arc(particle.x, particle.y, 2, 0, Math.PI * 2);
+
+        ctx.arc(
+            particle.x,
+            particle.y,
+            2,
+            0,
+            Math.PI * 2
+        );
+
         ctx.fill();
 
         if (particle.life <= 0) {
@@ -149,6 +247,7 @@ function animateFireworks() {
     requestAnimationFrame(animateFireworks);
 }
 
+
 function startFireworks() {
 
     createFirework();
@@ -158,8 +257,10 @@ function startFireworks() {
     animateFireworks();
 }
 
-// Start countdown immediately
-updateCountdown();
 
-// Refresh countdown every 250 milliseconds
+// Start both independent clocks
+updateClock();
+
+setInterval(updateClock, 250);
+
 setInterval(updateCountdown, 250);

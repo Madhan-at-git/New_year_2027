@@ -1,10 +1,13 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2027 | A New Beginning - Madhan</title>
+
+    <title>2027 | A New Beginning</title>
+
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
@@ -17,9 +20,42 @@
 
         <div class="tag">✦ A NEW BEGINNING AWAITS ✦</div>
 
-        <section id="countdownSection">
+        <!-- NAME ENTRY -->
+        <section id="nameSection">
+
+            <h1>2027 is coming!</h1>
+
+            <p class="subtitle">
+                A new year. A new chapter. A new beginning.
+            </p>
+
+            <form id="nameForm">
+
+                <label for="visitorName">ENTER YOUR NAME</label>
+
+                <input
+                    type="text"
+                    id="visitorName"
+                    placeholder="Your name..."
+                    maxlength="35"
+                    autocomplete="given-name"
+                    required
+                >
+
+                <button type="submit">START COUNTDOWN ✨</button>
+
+            </form>
+
+        </section>
+
+        <!-- COUNTDOWN -->
+        <section id="countdownSection" hidden>
+
             <h1>Something beautiful<br>is about to begin.</h1>
-            <p class="subtitle">The countdown to a new chapter starts here.</p>
+
+            <p class="subtitle">
+                Get ready for a brand new chapter.
+            </p>
 
             <div class="countdown">
 
@@ -45,27 +81,51 @@
 
             </div>
 
-            <p class="footer-text">Every second is a chance to begin again.</p>
+            <p class="footer-text">
+                Every second is a chance to begin again.
+            </p>
+
         </section>
 
+        <!-- NEW YEAR GREETING -->
         <section id="celebration" hidden>
-            <div class="celebration-icon">🎆</div>
+
+            <!--<div class="celebration-icon">🎆</div>-->
+
             <h1>HAPPY NEW YEAR</h1>
-            <h2>MADHAN!</h2>
+
+            <h2 id="greetingName">MADHAN..!</h2>
 
             <p class="subtitle">
-                2027 — The year of turning ideas into reality.
+                2027 — Your year of new possibilities.
             </p>
 
             <div class="message">
-                New year. New dreams. New possibilities.<br>
-                Keep building. Keep learning. Keep moving forward.
+                May this year bring you courage to dream,
+                strength to achieve and happiness in every step.
             </div>
 
-            <div class="wish">Make this year count. ✨</div>
+            <div class="quote-box">
+                <span>✦ A LITTLE MOTIVATION FOR YOU ✦</span>
+                <p id="quote"></p>
+            </div>
+
+            <div class="wish">
+                Make this year count. ✨
+            </div>
+
         </section>
 
-        <div id="clock">Synchronising time...</div>
+        <!-- LIVE CLOCK: NEVER DISAPPEARS -->
+        <div class="clock-container">
+
+            <div id="clock">00:00:00</div>
+
+            <div id="date">Loading date...</div>
+
+            <div class="clock-label">LIVE TIME · INDIA (IST)</div>
+
+        </div>
 
     </main>
 
