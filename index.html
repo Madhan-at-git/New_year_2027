@@ -1,51 +1,73 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <title>2027 | A New Beginning - Madhan</title>
     <link rel="stylesheet" href="style.css">
-
-    <title>New Year 2027 | Madhan</title>
+    <script src="script.js" defer></script>
 </head>
-    
+
 <body>
 
-    <div class="container">
+    <canvas id="fireworks"></canvas>
 
-        <h1>2027 is coming!</h1>
+    <main class="container">
 
-        <p>A new beginning awaits...</p>
+        <div class="tag">✦ A NEW BEGINNING AWAITS ✦</div>
 
-        <div class="countdown">
+        <section id="countdownSection">
+            <h1>Something beautiful<br>is about to begin.</h1>
+            <p class="subtitle">The countdown to a new chapter starts here.</p>
 
-            <div class="time-box">
-                <h2 id="days">00</h2>
-                <p>Days</p>
+            <div class="countdown">
+
+                <div class="time-box">
+                    <span id="days">00</span>
+                    <small>DAYS</small>
+                </div>
+
+                <div class="time-box">
+                    <span id="hours">00</span>
+                    <small>HOURS</small>
+                </div>
+
+                <div class="time-box">
+                    <span id="minutes">00</span>
+                    <small>MINUTES</small>
+                </div>
+
+                <div class="time-box">
+                    <span id="seconds">00</span>
+                    <small>SECONDS</small>
+                </div>
+
             </div>
 
-            <div class="time-box">
-                <h2 id="hours">00</h2>
-                <p>Hours</p>
+            <p class="footer-text">Every second is a chance to begin again.</p>
+        </section>
+
+        <section id="celebration" hidden>
+            <div class="celebration-icon">🎆</div>
+            <h1>HAPPY NEW YEAR</h1>
+            <h2>MADHAN!</h2>
+
+            <p class="subtitle">
+                2027 — The year of turning ideas into reality.
+            </p>
+
+            <div class="message">
+                New year. New dreams. New possibilities.<br>
+                Keep building. Keep learning. Keep moving forward.
             </div>
 
-            <div class="time-box">
-                <h2 id="minutes">00</h2>
-                <p>Minutes</p>
-            </div>
+            <div class="wish">Make this year count. ✨</div>
+        </section>
 
-            <div class="time-box">
-                <h2 id="seconds">00</h2>
-                <p>Seconds</p>
-            </div>
+        <div id="clock">Synchronising time...</div>
 
-        </div>
-
-    </div>
-    <script src="script.js"></script>
+    </main>
 
 </body>
-
 </html>

@@ -1,46 +1,162 @@
 
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 body {
-    background: #10172b;
-    color: white;
-    font-family: Arial, sans-serif;
-    text-align: center;
+    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 100vh;
-    margin: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 0%, #253d71 0%, transparent 60%),
+        linear-gradient(145deg, #080d20, #111a35);
+    color: white;
+    font-family: 'Outfit', sans-serif;
 }
 
 .container {
-    padding: 30px;
+    width: 100%;
+    max-width: 900px;
+    padding: 35px 20px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.tag {
+    color: #f8c96a;
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin-bottom: 35px;
 }
 
 h1 {
-    font-size: 45px;
-    color: #ffc857;
+    font-size: clamp(38px, 7vw, 76px);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -2px;
+}
+
+.subtitle {
+    color: #aebcda;
+    font-size: 17px;
+    margin-top: 20px;
+    line-height: 1.6;
 }
 
 .countdown {
     display: flex;
     justify-content: center;
-    gap: 20px;
     flex-wrap: wrap;
-    margin-top: 40px;
+    gap: 18px;
+    margin-top: 55px;
 }
 
 .time-box {
-    background: #263453;
-    padding: 20px;
-    border-radius: 15px;
-    min-width: 90px;
+    min-width: 125px;
+    padding: 25px 15px;
+    border: 1px solid rgba(255, 210, 125, 0.22);
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 18px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
 }
 
-.time-box h2 {
-    font-size: 40px;
-    margin: 0;
-    color: #ffc857;
+.time-box span {
+    display: block;
+    font-size: 52px;
+    font-weight: 700;
+    color: #ffd477;
+    font-variant-numeric: tabular-nums;
 }
 
-.time-box p {
-    color: #bdc9e8;
+.time-box small {
+    display: block;
+    color: #aebcda;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-top: 10px;
+}
+
+.footer-text {
+    margin-top: 45px;
+    color: #8090b2;
+    font-size: 14px;
+}
+
+#clock {
+    margin-top: 40px;
+    color: #8493b4;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+#celebration h1 {
+    color: #ffd477;
+    font-size: clamp(35px, 7vw, 75px);
+    text-shadow: 0 0 35px rgba(255, 190, 70, 0.4);
+}
+
+#celebration h2 {
+    font-size: clamp(45px, 9vw, 90px);
+    margin-top: 12px;
+    letter-spacing: 4px;
+}
+
+.celebration-icon {
+    font-size: 65px;
+    margin-bottom: 20px;
+}
+
+.message {
+    color: #d0d9ed;
+    font-size: 17px;
+    line-height: 1.9;
+    margin-top: 35px;
+}
+
+.wish {
+    color: #ffd477;
+    margin-top: 30px;
+    font-size: 20px;
+}
+
+#celebration[hidden],
+#countdownSection[hidden] {
+    display: none;
+}
+
+canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@media (max-width: 600px) {
+    .countdown {
+        gap: 10px;
+        margin-top: 35px;
+    }
+
+    .time-box {
+        min-width: 42%;
+        padding: 18px 10px;
+    }
+
+    .time-box span {
+        font-size: 38px;
+    }
+
+    .tag {
+        letter-spacing: 3px;
+    }
 }
