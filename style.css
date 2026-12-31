@@ -271,3 +271,11 @@ canvas {
         padding: 25px 15px;
     }
 }
+
+.signature {
+    margin-top: 35px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #8998b7;
+    font-weight: 300;
+}
