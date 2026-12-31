@@ -1,0 +1,46 @@
+
+body {
+    background: #10172b;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.container {
+    padding: 30px;
+}
+
+h1 {
+    font-size: 45px;
+    color: #ffc857;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+
+.time-box {
+    background: #263453;
+    padding: 20px;
+    border-radius: 15px;
+    min-width: 90px;
+}
+
+.time-box h2 {
+    font-size: 40px;
+    margin: 0;
+    color: #ffc857;
+}
+
+.time-box p {
+    color: #bdc9e8;
+}
