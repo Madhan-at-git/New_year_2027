@@ -3,11 +3,11 @@
  // NEW YEAR 2027 - PERSONALISED EDITION
  // ======================================
 
-/*const targetDate = new Date(
+const targetDate = new Date(
     "2027-01-01T00:00:00+05:30"
-).getTime();*/
+).getTime();
 
-const targetDate = Date.now() + 10000;
+//const targetDate = Date.now() + 10000;
 
 const nameForm = document.getElementById("nameForm");
 const nameSection = document.getElementById("nameSection");
