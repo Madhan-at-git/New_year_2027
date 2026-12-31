@@ -4,7 +4,9 @@
 // ==================================
 
 // Midnight in India Standard Time
-const targetDate = Date.now() + 10000;
+const targetDate = new Date(
+    "2027-01-01T00:00:00+05:30"
+).getTime();
 
 const countdownSection = document.getElementById("countdownSection");
 const celebration = document.getElementById("celebration");
